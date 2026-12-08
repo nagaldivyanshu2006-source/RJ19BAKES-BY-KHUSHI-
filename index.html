@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+  const base = '/RJ19BAKES-BY-KHUSHI-';
+  const fixSrc = (el) => {
+    const s = el.getAttribute('src');
+    if (s && (s.startsWith('/src/') || s.startsWith('/assets/')) && !s.startsWith(base)) {
+      el.setAttribute('src', base + s);
+    }
+  };
+  new MutationObserver((muts) => muts.forEach((m) => {
+    if (m.type === 'attributes') fixSrc(m.target);
+    m.addedNodes.forEach((n) => {
+      if (n.tagName === 'IMG') fixSrc(n);
+      if (n.querySelectorAll) n.querySelectorAll('img').forEach(fixSrc);
+    });
+  })).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RJ19 Bakes — Baked by Khushi</title>
